@@ -1,0 +1,40 @@
+@theme {
+  --color-black: #0a0a0a;
+  --color-white: #ffffff;
+  --color-burgundy: #641c33;
+  --color-burgundy-dark: #38101e;
+  --color-burgundy-hover: #802842;
+  --color-charcoal: #1c1c1c;
+  --color-muted: #bcbcbc;
+  --font-display: 'Bodoni Moda Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --hero-base: var(--color-black);
+  --paper-text: #515151;
+  --line-light: color-mix(in srgb, var(--color-white) 27%, transparent);
+  --line-dark: color-mix(in srgb, var(--color-black) 22%, transparent);
+  --content-width: 81rem;
+  --gutter: clamp(1.25rem, 5.1vw, 5.5rem);
+  --header-height: 3.875rem;
+  --section-space: clamp(3.25rem, 6.7vw, 6.75rem);
+  --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+  --canvas: var(--color-black);
+  --foreground: var(--color-white);
+  --muted-foreground: var(--color-muted);
+  --accent-foreground: var(--color-white);
+  --divider: var(--line-light);
+  --paper: #24141a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #e6dfe2;
+  --foreground: var(--color-black);
+  --muted-foreground: var(--paper-text);
+  --accent-foreground: var(--color-burgundy);
+  --divider: var(--line-dark);
+  --paper: #ddd2d7;
+}
