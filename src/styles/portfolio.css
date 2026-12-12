@@ -76,10 +76,10 @@
 .gallery-grid--contact-sheet .gallery-caption span:first-child { font-size: 1.2rem; }
 .gallery-grid[data-discipline="high-fashion"] .gallery-image { height: auto; aspect-ratio: 2 / 3; }
 .gallery-grid[data-discipline="commercial"] .gallery-image { height: auto; aspect-ratio: 4 / 5; }
-.gallery-grid[data-discipline="high-fashion"] .gallery-image {
+.gallery-image.editorial-frame {
   background: color-mix(in srgb, var(--tone-base) 90%, var(--tone-text));
 }
-.gallery-grid[data-discipline="high-fashion"] .editorial-photo {
+.gallery-image.editorial-frame .editorial-photo {
   object-fit: contain;
   object-position: center !important;
 }
@@ -145,7 +145,8 @@
 .digitals-grid figcaption { padding-top: .55rem; font: 500 clamp(1.2rem, 2.2vw, 1.75rem)/1.12 var(--font-display); }
 .contact-photo { aspect-ratio: 4/5; }
 .contact-photo .editorial-photo { object-position: 65% 50% !important; }
-.booking-enquiry { margin-top: 1.35rem; }
+.booking-actions { display: flex; flex-wrap: wrap; gap: .5rem .65rem; }
+.contact-copy .casting-links { margin-top: .65rem; }
 .external-links { margin-top: 1rem; }
 
 .comp-heading, .comp-sheets { width: min(100%, 52rem); margin-inline: auto; }
@@ -228,6 +229,7 @@
   .about-photo, .contact-photo { aspect-ratio: 4/4.4; }
 }
 @media (max-width: 599px) {
+  .contact-copy .booking-email { grid-template-columns: minmax(0, 1fr); }
   .gallery-grid { grid-template-columns: minmax(0, 1fr); }
   .gallery-grid--contact-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-image { aspect-ratio: 4/5; height: auto; }

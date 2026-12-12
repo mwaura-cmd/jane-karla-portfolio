@@ -107,7 +107,6 @@ export function PortfolioGrid({ photos, view = 'book', discipline, selection }: 
   const lastViewed = useRef<string | null>(null);
   const contactSheet = view === 'contact-sheet';
   const layout = contactSheet ? undefined : discipline;
-  const fullFrame = layout === 'high-fashion';
 
   useLayoutEffect(() => {
     if (activePhoto) {
@@ -126,6 +125,7 @@ export function PortfolioGrid({ photos, view = 'book', discipline, selection }: 
       <div className={`gallery-grid${contactSheet ? ' gallery-grid--contact-sheet' : ''}`} data-discipline={layout}>
         {photos.map((photo, index) => {
           const feature = photo.featured && !contactSheet && !layout;
+          const imageStyle = photo.category === 'high-fashion' ? 'editorial-frame' : 'image-zoom';
           const desktopWidth = layout === 'editorial'
             ? editorialWidths[index % editorialWidths.length]
             : layout ? collectionWidths[layout] : feature ? 58 : 30;
@@ -137,7 +137,7 @@ export function PortfolioGrid({ photos, view = 'book', discipline, selection }: 
             : `${mobileSizes}, (max-width: 899px) ${layout === 'editorial' ? desktopWidth : 46}vw, ${desktopWidth}vw`;
           return (
             <figure className={`gallery-item${feature ? ' gallery-item--feature' : ''}`} key={photo.id}>
-              <button className={contactSheet || fullFrame ? 'gallery-image' : 'gallery-image image-zoom'} type="button" aria-label={`Enlarge ${photo.title}`}
+              <button className={contactSheet ? 'gallery-image' : `gallery-image ${imageStyle}`} type="button" aria-label={`Enlarge ${photo.title}`}
                 ref={(button) => {
                   if (button) buttons.current.set(photo.id, button);
                   else buttons.current.delete(photo.id);

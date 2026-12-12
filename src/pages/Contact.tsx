@@ -23,9 +23,19 @@ export default function Contact() {
       <div className="wrap split contact-split">
         <div className="contact-copy">
           <Title as="h1" lines={siteConfig.headings.contact} />
+          {(emailUrl || phoneUrl) && (
+            <div className="booking-actions">
+              {emailUrl && <a className="action action--filled" href={emailUrl}>Email {model.displayName[0]}</a>}
+              {phoneUrl && <a className="action action--outline" href={phoneUrl}>Call {model.displayName[0]}</a>}
+            </div>
+          )}
+          <div className="casting-links">
+            <Action to="/digitals" variant="text">View digitals</Action>
+            <Action to="/comp-card" variant="text">View comp card</Action>
+          </div>
           <dl className="profile-facts">
             {emailUrl && (
-              <div><dt>Booking email</dt><dd>{model.bookingEmail}</dd></div>
+              <div className="booking-email"><dt>Booking email</dt><dd><a href={emailUrl}>{model.bookingEmail}</a></dd></div>
             )}
             {phoneUrl && (
               <div><dt>Phone</dt><dd><a href={phoneUrl}>{model.bookingPhone}</a></dd></div>
@@ -37,20 +47,11 @@ export default function Contact() {
             {model.location && <div><dt>Professional base</dt><dd>{model.location}</dd></div>}
             {model.representation && <div><dt>Representation</dt><dd>{model.representation}</dd></div>}
           </dl>
-          {emailUrl && (
-            <div className="booking-enquiry">
-              <a className="action action--filled" href={emailUrl}>Email for bookings</a>
-            </div>
-          )}
           {siteConfig.social.professionalLinks.length > 0 && (
             <ul className="external-links">
               {siteConfig.social.professionalLinks.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}
             </ul>
           )}
-          <div className="casting-links">
-            <Action to="/digitals" variant="text">View digitals</Action>
-            <Action to="/comp-card" variant="text">View comp card</Action>
-          </div>
         </div>
         <div className="contact-photo editorial-frame">
           <Photo photo={photoById(photoRoles.contact)} sizes="(max-width: 699px) 92vw, 50vw" priority />

@@ -150,7 +150,7 @@ export const photoRoles = {
   runway: 'red-carpet-look',
   contact: 'amber-spotlight',
   selected: ['wide-brimmed-hat', 'dark-denim-studio', 'outdoor-product-portrait', 'amber-spotlight', 'olive-and-black'],
-  bookOpening: ['blue-studio-portrait', 'wide-brimmed-hat', 'dark-denim-studio', 'outdoor-product-portrait', 'daylight-portrait', 'amber-spotlight', 'red-carpet-look'],
+  bookOpening: ['wide-brimmed-hat', 'red-carpet-look', 'outdoor-product-portrait', 'blue-studio-portrait', 'dark-denim-studio', 'daylight-portrait', 'amber-spotlight'],
   compFront: 'blue-studio-portrait',
   compBack: ['dark-denim-studio', 'daylight-portrait', 'wide-brimmed-hat', 'red-carpet-look'],
 };
