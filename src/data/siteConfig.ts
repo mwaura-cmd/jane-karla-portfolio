@@ -1,4 +1,5 @@
 import { model } from './modelData.ts';
+import { withBase } from './sitePaths.ts';
 
 export const siteConfig = {
   brand: model.name,
@@ -51,6 +52,7 @@ export function getPageMeta(pathname: string) {
   return { title, description: page.description };
 }
 
-export function getSocialImage(origin = siteConfig.siteUrl) {
-  return origin ? new URL(siteConfig.socialImage, origin).href : siteConfig.socialImage;
+export function getSocialImage(origin = siteConfig.siteUrl, base = '/') {
+  const image = withBase(siteConfig.socialImage, base);
+  return origin ? new URL(image, origin).href : image;
 }

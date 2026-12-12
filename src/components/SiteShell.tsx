@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { model } from '../data/modelData';
 import { getPageMeta, siteConfig } from '../data/siteConfig';
+import { withBase } from '../data/sitePaths';
 import { ThemeToggle } from './ThemeToggle';
 
 const mainLinks = [
@@ -21,7 +22,7 @@ const castingLinks = [
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="wordmark" onClick={onClick}>
-      <img className="wordmark-logo" src="/favicon.png?v=3" alt="" width={32} height={32} />
+      <img className="wordmark-logo" src={withBase('/favicon.png?v=3', import.meta.env.BASE_URL)} alt="" width={32} height={32} />
       {model.name}
     </Link>
   );
@@ -119,7 +120,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
     const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (link) link.href = new URL(pathname, link.href).href;
+    if (link) link.href = new URL(withBase(pathname, import.meta.env.BASE_URL), link.href).href;
     if (link && ogUrl) ogUrl.setAttribute('content', link.href);
 
     if (lastPath.current !== pathname) {

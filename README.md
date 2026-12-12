@@ -54,6 +54,8 @@ Run `npm ci` and `npm run build` on the host, then publish `dist/` at the site's
 
 Set the build environment variable `SITE_URL` or `siteConfig.siteUrl` to the launch origin for absolute Open Graph image URLs and canonical URLs. The site includes per-route HTML metadata for social crawlers. Use the hosting provider’s preview deployment to verify a direct visit to `/portfolio?category=editorial` and `/comp-card`.
 
+On GitHub Pages, select **GitHub Actions** as the publishing source in the repository’s Pages settings. The deployment workflow builds and publishes `dist/` on pushes to `main`. It reads the origin and base path from Pages. For a build hosted under a subpath elsewhere, set `SITE_BASE_PATH` to the mount path, such as `/jane-karla-portfolio/`.
+
 ## Instagram organization
 
 Use Highlights for **High Fashion**, **Editorial**, **Commercial**, **Runway**, and **Behind the Scenes**. Publish full looks, strong portraits, commercial photographs, short walk videos, and approved behind-the-scenes material. Place the published portfolio URL in the Instagram bio so casting teams can reach the model book, digitals, comp card, and booking details directly.

@@ -1,3 +1,5 @@
+import { withBase } from './sitePaths.ts';
+
 export interface PhotoAsset {
   src: string;
   alt: string;
@@ -5,6 +7,14 @@ export interface PhotoAsset {
   objectPosition?: string;
   width?: number;
   height?: number;
+}
+
+export function photoUrls(photo: PhotoAsset, base: string) {
+  const prefix = withBase('/', base);
+  return {
+    src: withBase(photo.src, base),
+    srcSet: photo.srcSet?.replace(/(^|,\s*)\/(?!\/)/g, (_match, separator: string) => `${separator}${prefix}`),
+  };
 }
 
 export const categories = {

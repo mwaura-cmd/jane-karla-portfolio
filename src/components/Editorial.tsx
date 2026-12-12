@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { LazyMotion, domAnimation, m } from 'motion/react';
 import { Image as ImageIcon } from 'lucide-react';
 import { Link } from 'react-router';
-import type { PhotoAsset } from '../data/portfolioData';
+import { photoUrls, type PhotoAsset } from '../data/portfolioData';
 
 export function Title({ lines, as: Heading = 'h2', className = '' }: {
   lines: readonly string[]; as?: 'h1' | 'h2'; className?: string;
@@ -33,11 +33,12 @@ export function Photo({ photo, sizes, eager = false, priority = false }: {
     );
   }
 
+  const { src, srcSet } = photoUrls(photo, import.meta.env.BASE_URL);
   return (
     <img
-      src={photo.src}
-      srcSet={photo.srcSet}
-      sizes={photo.srcSet ? sizes : undefined}
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       width={photo.width}
       height={photo.height}
       style={{ objectPosition: photo.objectPosition }}
