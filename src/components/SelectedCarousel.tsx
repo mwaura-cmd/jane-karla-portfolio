@@ -1,17 +1,24 @@
-import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import { categories, portfolioLink, type PortfolioPhoto } from '../data/portfolioData';
 import { Photo } from './Editorial';
 
 type Drag = { pointerId: number; startX: number; startScroll: number; moved: boolean };
+const motionPreference = '(prefers-reduced-motion: reduce)';
+const slideInterval = 5000;
 
 export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
   const track = useRef<HTMLUListElement>(null);
+  const rotationControl = useRef<HTMLButtonElement>(null);
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
   const trackId = useId();
   const [edges, setEdges] = useState({ start: true, end: true });
+  const [playing, setPlaying] = useState(() => !window.matchMedia(motionPreference).matches);
+  const [inView, setInView] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const canSlide = !(edges.start && edges.end);
 
   function updateEdges() {
     const element = track.current;
@@ -25,12 +32,21 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
     const element = track.current;
     if (!element) return;
     const observer = new ResizeObserver(updateEdges);
+    const visibility = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.35), { threshold: 0.35 });
+    const motion = window.matchMedia(motionPreference);
+    const updateMotion = (event: MediaQueryListEvent) => { if (event.matches) setPlaying(false); };
     observer.observe(element);
+    visibility.observe(element);
+    motion.addEventListener('change', updateMotion);
     updateEdges();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+      motion.removeEventListener('change', updateMotion);
+    };
   }, []);
 
-  function step(direction: -1 | 1) {
+  const step = useCallback((direction: -1 | 1, loop = false) => {
     const element = track.current;
     const firstSlide = element?.firstElementChild as HTMLElement | null;
     if (!element || !firstSlide) return;
@@ -40,15 +56,29 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
       Math.min(limit, (slide as HTMLElement).offsetLeft - firstSlide.offsetLeft));
     const current = element.scrollLeft;
     const left = direction === 1
-      ? stops.find((stop) => stop > current + 2) ?? limit
+      ? stops.find((stop) => stop > current + 2) ?? (loop ? 0 : limit)
       : stops.reverse().find((stop) => stop < current - 2) ?? 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia(motionPreference).matches;
     element.scrollTo({ left, behavior: reducedMotion ? 'instant' : 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView || hovering || !canSlide) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !drag.current) step(1, true);
+    }, slideInterval);
+    return () => window.clearInterval(timer);
+  }, [playing, inView, hovering, canSlide, step]);
+
+  function browse(direction: -1 | 1) {
+    setPlaying(false);
+    step(direction);
   }
 
   function startDrag(event: PointerEvent<HTMLUListElement>) {
     suppressClick.current = false;
-    if (event.pointerType !== 'mouse' || event.button !== 0 || event.ctrlKey || event.metaKey || (edges.start && edges.end)) return;
+    if (event.pointerType === 'touch') setPlaying(false);
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.ctrlKey || event.metaKey || !canSlide) return;
     drag.current = { pointerId: event.pointerId, startX: event.clientX, startScroll: event.currentTarget.scrollLeft, moved: false };
   }
 
@@ -61,6 +91,7 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
     if (!gesture.moved) {
       if (Math.abs(offset) < 6) return;
       gesture.moved = true;
+      setPlaying(false);
       suppressClick.current = true;
       element.dataset.dragging = 'true';
       element.setPointerCapture(event.pointerId);
@@ -75,7 +106,29 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
   }
 
   return (
-    <div className="selected-carousel" role="region" aria-label="Selected work photographs">
+    <div className="selected-carousel" role="region" aria-roledescription="carousel" aria-label="Selected work photographs"
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovering(true); }}
+      onPointerLeave={() => setHovering(false)}
+      onFocusCapture={(event) => {
+        const target: Element = event.target;
+        if (target !== rotationControl.current || target.matches(':focus-visible')) setPlaying(false);
+      }}>
+      {canSlide && (
+        <div className="carousel-controls">
+          <button className="icon-button carousel-control" type="button" ref={rotationControl} aria-controls={trackId}
+            aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying((previous) => !previous)}>
+            {playing ? <Pause size={17} strokeWidth={1.5} aria-hidden="true" /> : <Play size={17} strokeWidth={1.5} aria-hidden="true" />}
+          </button>
+          <button className="icon-button carousel-control" type="button" aria-controls={trackId}
+            aria-label="Previous photograph" disabled={edges.start} onClick={() => browse(-1)}>
+            <ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <button className="icon-button carousel-control" type="button" aria-controls={trackId}
+            aria-label="Next photograph" disabled={edges.end} onClick={() => browse(1)}>
+            <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <ul id={trackId} className="selected-track" ref={track} tabIndex={0} aria-label="Scroll through selected photographs"
         onScroll={updateEdges}
         onPointerDown={startDrag}
@@ -95,7 +148,7 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
         onKeyDown={(event) => {
           if (event.target === event.currentTarget && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
             event.preventDefault();
-            step(event.key === 'ArrowLeft' ? -1 : 1);
+            browse(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
         {photos.map((photo) => {
@@ -114,18 +167,6 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
           );
         })}
       </ul>
-      {!(edges.start && edges.end) && (
-        <div className="carousel-controls">
-          <button className="icon-button carousel-control" type="button" aria-controls={trackId}
-            aria-label="Previous photograph" disabled={edges.start} onClick={() => step(-1)}>
-            <ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <button className="icon-button carousel-control" type="button" aria-controls={trackId}
-            aria-label="Next photograph" disabled={edges.end} onClick={() => step(1)}>
-            <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-        </div>
-      )}
     </div>
   );
 }

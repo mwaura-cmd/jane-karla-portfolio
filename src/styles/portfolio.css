@@ -101,12 +101,18 @@
   background: transparent;
   overflow: auto;
 }
-.lightbox[open] { display: grid; place-items: center; }
-.lightbox::backdrop { background: color-mix(in srgb, var(--color-black) 95%, transparent); }
+.lightbox[open] { display: grid; place-items: center; animation: lightbox-in .24s ease; }
+.lightbox::backdrop { background: color-mix(in srgb, var(--color-black) 95%, transparent); animation: lightbox-in .24s ease; }
+.lightbox[data-closing], .lightbox[data-closing]::backdrop { animation: lightbox-out .18s ease both; pointer-events: none; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lightbox-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox::backdrop { animation: none; }
+}
 .lightbox-panel { width: min(78rem, 100% - 2rem); padding-block: .75rem; }
 .lightbox-top { display: flex; justify-content: end; align-items: center; gap: .8rem; }
 .lightbox-image { display: grid; place-items: center; height: min(65dvh, 45rem); }
-.lightbox-image .editorial-photo { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center !important; }
+.lightbox-image .editorial-photo { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center !important; animation: gallery-in .32s ease; }
 .lightbox-caption { display: flex; align-items: start; justify-content: space-between; gap: .75rem; margin: .65rem auto 0; width: min(100%, 46rem); }
 .lightbox-title { display: block; font: 400 clamp(1.6rem, 4vw, 2.45rem)/1 var(--font-display); }
 .lightbox-caption p { color: var(--color-muted); line-height: 1.4; margin-top: .3rem; }

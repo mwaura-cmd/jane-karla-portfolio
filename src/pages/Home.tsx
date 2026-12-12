@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { Action, Photo, Reveal, Title } from '../components/Editorial';
-import { OpeningReveal } from '../components/OpeningReveal';
 import { SelectedCarousel } from '../components/SelectedCarousel';
 import { model } from '../data/modelData';
 import { categories, categoryOrder, heroImageSizes, heroPhoto, photoById, photoRoles, portfolio, portfolioLink } from '../data/portfolioData';
@@ -12,7 +11,6 @@ export default function Home() {
 
   return (
     <>
-      <OpeningReveal />
       <section className="home-hero" aria-label="Modeling portfolio introduction">
         <div className="home-hero-media">
           <Photo photo={heroPhoto} sizes={heroImageSizes} priority />

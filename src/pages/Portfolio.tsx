@@ -67,7 +67,7 @@ export default function Portfolio() {
           ))}
         </nav>
       </div>
-      <PortfolioGrid key={active ?? 'all'} photos={photos} view={view} discipline={active}
+      <PortfolioGrid key={`${active ?? 'all'}-${view}`} photos={photos} view={view} discipline={active}
         selection={{ id: photoId, onChange: selectPhoto }} />
     </div>
   );

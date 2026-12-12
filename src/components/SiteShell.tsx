@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { model } from '../data/modelData';
 import { getPageMeta, siteConfig } from '../data/siteConfig';
 import { withBase } from '../data/sitePaths';
+import { OpeningReveal } from './OpeningReveal';
 import { ThemeToggle } from './ThemeToggle';
 
 const mainLinks = [
@@ -134,9 +135,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      {home && <OpeningReveal />}
       <Header home={home} />
       <main id="main-content" tabIndex={-1} ref={main} className={home ? 'site-main site-main--home' : 'site-main'}>
-        {children}
+        <div className="page-transition" key={pathname}>{children}</div>
       </main>
       <Footer />
     </>

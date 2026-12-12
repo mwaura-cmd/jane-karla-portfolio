@@ -11,6 +11,7 @@ function ImageLightbox({ photos, index, onMove, onDismiss }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const [closing, setClosing] = useState(false);
   const current = photos[index];
 
   useLayoutEffect(() => {
@@ -22,7 +23,14 @@ function ImageLightbox({ photos, index, onMove, onDismiss }: {
     return () => { document.body.style.overflow = previousOverflow; };
   }, []);
 
-  const move = (offset: number) => onMove((index + offset + photos.length) % photos.length);
+  function move(offset: number) {
+    if (!closing) onMove((index + offset + photos.length) % photos.length);
+  }
+
+  function dismiss() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) onDismiss();
+    else setClosing(true);
+  }
 
   function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -36,13 +44,19 @@ function ImageLightbox({ photos, index, onMove, onDismiss }: {
       className="lightbox"
       ref={dialog}
       aria-label="Portfolio photograph viewer"
-      onCancel={(event) => { event.preventDefault(); onDismiss(); }}
+      data-closing={closing || undefined}
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
       onKeyDown={onKeyDown}
-      onClick={(event) => { if (event.target === event.currentTarget) onDismiss(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) dismiss(); }}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && !event.nativeEvent.pseudoElement && event.animationName === 'lightbox-out') {
+          onDismiss();
+        }
+      }}
     >
       <div className="lightbox-panel">
         <div className="lightbox-top">
-          <button type="button" ref={closeButton} className="icon-button" aria-label="Close image" onClick={onDismiss}>
+          <button type="button" ref={closeButton} className="icon-button" aria-label="Close image" onClick={dismiss}>
             <X aria-hidden="true" strokeWidth={1.5} />
           </button>
         </div>
