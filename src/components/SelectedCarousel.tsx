@@ -6,7 +6,7 @@ import { Photo } from './Editorial';
 
 type Drag = { pointerId: number; startX: number; startScroll: number; moved: boolean };
 const motionPreference = '(prefers-reduced-motion: reduce)';
-const slideInterval = 5000;
+const slideInterval = 2000;
 
 export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
   const track = useRef<HTMLUListElement>(null);
