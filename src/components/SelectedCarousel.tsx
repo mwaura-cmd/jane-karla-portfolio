@@ -180,26 +180,23 @@ export function SelectedCarousel({ photos }: { photos: PortfolioPhoto[] }) {
             browse(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
-        {photos.map((photo) => {
-          const fullFrame = photo.category === 'high-fashion';
-          return (
-            <li className="selected-slide" key={photo.id} data-discipline={photo.category}>
-              <Link className="selected-link" to={portfolioLink({ category: photo.category, photo: photo.id })}>
-                <div className={`selected-image ${fullFrame ? 'editorial-frame' : 'image-zoom'}`}>
-                  <Photo photo={photo} sizes={`(max-width: 699px) 76vw, (max-width: 850px) 43vw, ${fullFrame ? 26 : 34}vw`} />
-                </div>
-                <span className="selected-caption">
-                  <span>{photo.title}</span><span>{categories[photo.category].name}</span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
+        {photos.map((photo) => (
+          <li className="selected-slide" key={photo.id}>
+            <Link className="selected-link" to={portfolioLink({ category: photo.category, photo: photo.id })}>
+              <div className="selected-image portrait-frame image-zoom">
+                <Photo photo={photo} sizes="(max-width: 699px) 76vw, (max-width: 850px) 43vw, min(34vw, 25rem)" />
+              </div>
+              <span className="selected-caption">
+                <span>{photo.title}</span><span>{categories[photo.category].name}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
       {canSlide && (
         <div className="carousel-thumbnails" role="group" aria-label="Choose a photograph">
           {photos.map((photo, index) => (
-            <button className="carousel-thumbnail" key={photo.id} type="button" aria-controls={trackId}
+            <button className="carousel-thumbnail portrait-frame" key={photo.id} type="button" aria-controls={trackId}
               aria-label={`Show ${photo.title}`} aria-current={position.slide === index ? 'true' : undefined}
               onClick={() => showSlide(index)}>
               <Photo photo={{ ...photo, alt: '' }} sizes="56px" />

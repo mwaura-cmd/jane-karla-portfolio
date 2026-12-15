@@ -26,7 +26,7 @@ export default function Runway() {
           </div>
         </div>
         <figure className="runway-portrait">
-          <div className="editorial-frame">
+          <div className="portrait-frame editorial-frame">
             <Photo photo={photoById(photoRoles.runway)} sizes="(max-width: 699px) 92vw, 45vw" priority />
           </div>
           <figcaption>Red carpet look</figcaption>

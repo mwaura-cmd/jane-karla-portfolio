@@ -12,9 +12,6 @@ export default function Home() {
   return (
     <>
       <section className="home-hero" aria-label="Modeling portfolio introduction">
-        <div className="home-hero-media">
-          <Photo photo={heroPhoto} sizes={heroImageSizes} priority />
-        </div>
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <Title as="h1" lines={model.displayName} className="hero-title" />
@@ -24,6 +21,9 @@ export default function Home() {
               <Action to="/portfolio" variant="filled">View portfolio</Action>
               <Action to="/contact">Book {model.name}</Action>
             </div>
+          </div>
+          <div className="home-hero-media portrait-frame editorial-frame">
+            <Photo photo={heroPhoto} sizes={heroImageSizes} priority />
           </div>
         </div>
       </section>
@@ -50,8 +50,8 @@ export default function Home() {
               const category = categories[key];
               return (
                 <Link to={portfolioLink({ category: key })} className="discipline-link" key={key}>
-                  <div className="discipline-image image-zoom">
-                    <Photo photo={photoById(category.cover)} sizes="(max-width: 699px) 92vw, 49vw" />
+                  <div className="discipline-image portrait-frame image-zoom">
+                    <Photo photo={photoById(category.cover)} sizes="(max-width: 699px) 92vw, min(44vw, 40rem)" />
                   </div>
                   <div className="discipline-caption">
                     <h3>{category.name}</h3>
@@ -60,8 +60,8 @@ export default function Home() {
               );
             })}
             <Link to="/runway" className="discipline-link">
-              <div className="discipline-image image-zoom">
-                <Photo photo={photoById(photoRoles.runway)} sizes="(max-width: 699px) 87vw, 42vw" />
+              <div className="discipline-image portrait-frame image-zoom">
+                <Photo photo={photoById(photoRoles.runway)} sizes="(max-width: 699px) 92vw, min(44vw, 40rem)" />
               </div>
               <div className="discipline-caption">
                 <h3>Runway</h3>
@@ -73,7 +73,7 @@ export default function Home() {
 
       <section id="introduction" className="home-intro paper section-pad">
         <div className="wrap split">
-          <div className="intro-portrait editorial-frame">
+          <div className="intro-portrait portrait-frame editorial-frame">
             <Photo photo={photoById(photoRoles.introduction)} sizes="(max-width: 699px) 92vw, 44vw" />
           </div>
           <Reveal className="intro-copy">
@@ -84,14 +84,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-book editorial-overlay section-pad">
-        <div className="overlay-media">
-          <Photo photo={photoById(photoRoles.contact)} sizes="100vw" />
+      <section className="home-book section-pad">
+        <div className="wrap split">
+          <Reveal className="home-book-copy">
+            <Title lines={copy.invitation} />
+            <Action to="/contact" variant="filled">Booking enquiries</Action>
+          </Reveal>
+          <div className="home-book-media portrait-frame editorial-frame">
+            <Photo photo={photoById(photoRoles.contact)} sizes="(max-width: 699px) min(90vw, 24rem), min(42vw, 28rem)" />
+          </div>
         </div>
-        <Reveal className="wrap home-book-copy">
-          <Title lines={copy.invitation} />
-          <Action to="/contact" variant="filled">Booking enquiries</Action>
-        </Reveal>
       </section>
     </>
   );

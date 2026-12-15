@@ -36,7 +36,7 @@ export default function About() {
             <Action to="/contact" variant="text">Bookings</Action>
           </div>
         </div>
-        <div className="about-photo editorial-frame">
+        <div className="about-photo portrait-frame editorial-frame">
           <Photo photo={photoById(photoRoles.about)} sizes="(max-width: 699px) 92vw, 45vw" priority />
         </div>
       </div>

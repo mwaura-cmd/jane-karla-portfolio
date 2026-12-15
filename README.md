@@ -2,7 +2,7 @@
 
 Burgundy Noir is Jane Karla’s modeling portfolio. It includes a filterable book of high-fashion, editorial, and commercial work, a runway page, casting digitals, a printable comp card, and bookings.
 
-The model book adapts to each discipline and offers a compact contact sheet that shows every photograph uncropped. The URL remembers the current discipline, layout, and open photograph, so a casting team can revisit or share the same view.
+The model book uses matching 4:5 portrait frames across all disciplines and offers a compact contact sheet that shows every photograph uncropped. The URL remembers the current discipline, layout, and open photograph, so a casting team can revisit or share the same view.
 
 The homepage’s selected-work carousel supports touch, mouse dragging, and keyboard controls. The header theme switch saves the visitor’s light or dark preference. The opening animation plays once per tab and respects reduced motion.
 
@@ -39,7 +39,7 @@ The bookings page uses `model.bookingEmail` to open a draft in the visitor’s m
 ### Replace photographs
 
 1. Place portfolio photographs in `public/images/jane-karla/`. Use descriptive filenames and export a WebP at the original resolution plus a smaller variant for thumbnails. The current book uses 480 px thumbnails and the hero uses a 640 px thumbnail.
-2. Edit [src/data/portfolioData.ts](src/data/portfolioData.ts). Supply a unique `id`, `category`, `title`, and `alt` for each photograph. `localImage` builds the image paths and `srcSet` from the ID and the exported dimensions. Each entry also supports `description`, `photographer`, `creditUrl`, `objectPosition`, and `featured`.
+2. Edit [src/data/portfolioData.ts](src/data/portfolioData.ts). Supply a unique `id`, `category`, `title`, and `alt` for each photograph. `localImage` builds the image paths and `srcSet` from the ID and the exported dimensions. Each entry also supports `description`, `photographer`, `creditUrl`, and `objectPosition`.
 3. Update `heroPhoto`, the discipline `cover` IDs, and `photoRoles` for the homepage, About, Runway, Contact, the model book, and both comp-card sides. Preview the crops on mobile and desktop. The 1200 × 630 sharing image is `public/images/jane-karla/social-preview.jpg`.
 4. Edit `model.digitals` when replacing the casting reference photographs. Supply a label and alt text for each angle.
 5. Update [IMAGE_CREDITS.md](IMAGE_CREDITS.md) with the creator, source, permission or license, and required credit for each asset. Confirm the authorized uses include any crops, social previews, and printing or PDF distribution needed for the comp card.

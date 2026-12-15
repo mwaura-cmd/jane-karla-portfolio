@@ -17,6 +17,7 @@
   --line-light: color-mix(in srgb, var(--color-white) 27%, transparent);
   --line-dark: color-mix(in srgb, var(--color-black) 22%, transparent);
   --content-width: 81rem;
+  --portrait-ratio: .8;
   --gutter: clamp(1.25rem, 5.1vw, 5.5rem);
   --header-height: 3.875rem;
   --section-space: clamp(3.25rem, 6.7vw, 6.75rem);

@@ -34,7 +34,6 @@ export interface PortfolioPhoto extends PhotoAsset {
   description?: string;
   photographer?: string;
   creditUrl?: string;
-  featured?: boolean;
 }
 
 function localImage(id: string, width: number, height: number, thumbnailWidth = 480) {
@@ -56,14 +55,13 @@ const bluePortrait = {
 };
 
 export const heroPhoto: PhotoAsset = bluePortrait;
-export const heroImageSizes = '(max-width: 699px) 100vw, 65vw';
+export const heroImageSizes = '(max-width: 699px) min(90vw, 24rem), min(42vw, 28rem)';
 
 export const portfolio: PortfolioPhoto[] = [
   {
     ...bluePortrait,
     category: 'editorial',
     title: 'Teal studio portrait',
-    featured: true,
   },
   {
     id: 'dark-denim-studio',
@@ -112,7 +110,6 @@ export const portfolio: PortfolioPhoto[] = [
     title: 'Amber spotlight',
     alt: 'Jane Karla closes her eyes in a circular amber spotlight with her shadow behind her.',
     objectPosition: '52% 54%',
-    featured: true,
   },
   {
     id: 'sunglasses-in-blue',

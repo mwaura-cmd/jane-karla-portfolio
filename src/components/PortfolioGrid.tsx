@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { categories, type Category, type PortfolioPhoto, type PortfolioView } from '../data/portfolioData';
+import { categories, type PortfolioPhoto, type PortfolioView } from '../data/portfolioData';
 import { Photo } from './Editorial';
 
 function ImageLightbox({ photos, index, onMove, onDismiss }: {
@@ -61,8 +61,8 @@ function ImageLightbox({ photos, index, onMove, onDismiss }: {
           </button>
         </div>
         <figure className="lightbox-figure">
-          <div className="lightbox-image">
-            <Photo key={current.id} photo={current} sizes="(max-width: 700px) 96vw, 82vw" eager />
+          <div className="lightbox-image portrait-frame">
+            <Photo key={current.id} photo={current} sizes="(max-width: 599px) min(96vw, 47.2dvh, 27.2rem), min(52dvh, 36rem)" eager />
           </div>
           <figcaption className="lightbox-caption" aria-live="polite">
             <div>
@@ -88,13 +88,9 @@ function ImageLightbox({ photos, index, onMove, onDismiss }: {
   );
 }
 
-const collectionWidths = { 'high-fashion': 30, commercial: 45 };
-const editorialWidths = [30, 58, 45, 45];
-
-export function PortfolioGrid({ photos, view = 'book', discipline, selection }: {
+export function PortfolioGrid({ photos, view = 'book', selection }: {
   photos: PortfolioPhoto[];
   view?: PortfolioView;
-  discipline?: Category;
   selection?: { id: string | null; onChange: (id: string | null) => void };
 }) {
   const [localPhoto, setLocalPhoto] = useState<string | null>(null);
@@ -106,7 +102,9 @@ export function PortfolioGrid({ photos, view = 'book', discipline, selection }: 
   const openedBy = useRef<string | null>(null);
   const lastViewed = useRef<string | null>(null);
   const contactSheet = view === 'contact-sheet';
-  const layout = contactSheet ? undefined : discipline;
+  const sizes = contactSheet
+    ? '(max-width: 599px) 46vw, (max-width: 899px) 31vw, min(23vw, 20rem)'
+    : '(max-width: 599px) 94vw, (max-width: 899px) 46vw, min(30vw, 27rem)';
 
   useLayoutEffect(() => {
     if (activePhoto) {
@@ -122,37 +120,24 @@ export function PortfolioGrid({ photos, view = 'book', discipline, selection }: 
 
   return (
     <>
-      <div className={`gallery-grid${contactSheet ? ' gallery-grid--contact-sheet' : ''}`} data-discipline={layout}>
-        {photos.map((photo, index) => {
-          const feature = photo.featured && !contactSheet && !layout;
-          const imageStyle = photo.category === 'high-fashion' ? 'editorial-frame' : 'image-zoom';
-          const desktopWidth = layout === 'editorial'
-            ? editorialWidths[index % editorialWidths.length]
-            : layout ? collectionWidths[layout] : feature ? 58 : 30;
-          const mobileSizes = layout === 'commercial'
-            ? '(max-width: 419px) 94vw, (max-width: 599px) 46vw'
-            : '(max-width: 599px) 94vw';
-          const sizes = contactSheet
-            ? '(max-width: 599px) 46vw, (max-width: 899px) 31vw, 23vw'
-            : `${mobileSizes}, (max-width: 899px) ${layout === 'editorial' ? desktopWidth : 46}vw, ${desktopWidth}vw`;
-          return (
-            <figure className={`gallery-item${feature ? ' gallery-item--feature' : ''}`} key={photo.id}>
-              <button className={contactSheet ? 'gallery-image' : `gallery-image ${imageStyle}`} type="button" aria-label={`Enlarge ${photo.title}`}
-                ref={(button) => {
-                  if (button) buttons.current.set(photo.id, button);
-                  else buttons.current.delete(photo.id);
-                }}
-                onClick={() => { openedBy.current = photo.id; changePhoto(photo.id); }}>
-                <Photo photo={photo} sizes={sizes} eager={index < 2} />
-                {!contactSheet && <span className="gallery-expand" aria-hidden="true"><Maximize2 size={16} strokeWidth={1.5} /></span>}
-              </button>
-              <figcaption className="gallery-caption">
-                <span>{photo.title}</span>
-                <span>{categories[photo.category].name}</span>
-              </figcaption>
-            </figure>
-          );
-        })}
+      <div className={`gallery-grid${contactSheet ? ' gallery-grid--contact-sheet' : ''}`}>
+        {photos.map((photo, index) => (
+          <figure className="gallery-item" key={photo.id}>
+            <button className={`gallery-image portrait-frame ${contactSheet ? 'editorial-frame' : 'image-zoom'}`} type="button" aria-label={`Enlarge ${photo.title}`}
+              ref={(button) => {
+                if (button) buttons.current.set(photo.id, button);
+                else buttons.current.delete(photo.id);
+              }}
+              onClick={() => { openedBy.current = photo.id; changePhoto(photo.id); }}>
+              <Photo photo={photo} sizes={sizes} eager={index < 2} />
+              {!contactSheet && <span className="gallery-expand" aria-hidden="true"><Maximize2 size={16} strokeWidth={1.5} /></span>}
+            </button>
+            <figcaption className="gallery-caption">
+              <span>{photo.title}</span>
+              <span>{categories[photo.category].name}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
       {activePhoto && (
         <ImageLightbox photos={photos} index={activeIndex}

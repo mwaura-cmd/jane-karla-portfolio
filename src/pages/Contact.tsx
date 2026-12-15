@@ -53,7 +53,7 @@ export default function Contact() {
             </ul>
           )}
         </div>
-        <div className="contact-photo editorial-frame">
+        <div className="contact-photo portrait-frame editorial-frame">
           <Photo photo={photoById(photoRoles.contact)} sizes="(max-width: 699px) 92vw, 50vw" priority />
         </div>
       </div>

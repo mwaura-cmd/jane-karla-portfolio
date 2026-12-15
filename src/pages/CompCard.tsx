@@ -33,8 +33,8 @@ export default function CompCard() {
         </div>
         <div className="comp-sheets" ref={sheets}>
           <section className="comp-sheet comp-front" aria-label="Comp card front">
-            <div className="comp-front-photo">
-              <Photo photo={photoById(photoRoles.compFront)} sizes="(max-width: 930px) 90vw, 832px" priority />
+            <div className="comp-front-photo portrait-frame editorial-frame">
+              <Photo photo={photoById(photoRoles.compFront)} sizes="min(39vw, 358px)" priority />
             </div>
             <div className="comp-front-copy">
               <p className="comp-front-name">{model.name}</p>
@@ -44,7 +44,9 @@ export default function CompCard() {
           <section className="comp-sheet comp-back" aria-label="Comp card back">
             <div className="comp-back-images">
               {photoRoles.compBack.map((id) => (
-                <div key={id}><Photo photo={photoById(id)} sizes="(max-width: 620px) 44vw, 195px" eager /></div>
+                <div className="portrait-frame editorial-frame" key={id}>
+                  <Photo photo={photoById(id)} sizes="(max-width: 620px) 44vw, 195px" eager />
+                </div>
               ))}
             </div>
             <div className="comp-data">

@@ -14,7 +14,7 @@ export default function Digitals() {
         <div className="digitals-grid">
           {model.digitals.map((digital) => digital.src ? (
             <figure key={digital.id}>
-              <div className="digital-image">
+              <div className="digital-image portrait-frame editorial-frame">
                 <Photo photo={{ src: digital.src, alt: digital.alt ?? digital.label }} />
               </div>
               <figcaption>{digital.label}</figcaption>
